@@ -17,6 +17,7 @@
                         <Column id="titleColumn"><Text id="titleHeader" text="Title" /></Column>
                         <Column id="categoryColumn"><Text id="categoryHeader" text="Category" /></Column>
                         <Column id="statusColumn"><Text id="statusHeader" text="Status" /></Column>
+                        <Column id="actionsColumn"><Text id="actionsHeader" text="Actions" /></Column>
                     </columns>
                     <items>
                         <ColumnListItem type="Active" press=".onSelectSupplier">
@@ -35,7 +36,49 @@
                             </ColumnListItem>
                     </items>
                 </Table>
-            
+            </Panel>
+
+            <Panel id="editorPanel" headerText="{ui>/formHeading}" class="sapUiSmallMarginTop">
+                    <VBox id="editorContent" class="sapUiSmallMargin">
+                        <Label id="requestIdLabel" text="Request Id" labelFor="requestIdInput" required="true" />
+                        <Input id="requestIdInput" value="{ui>/draft/id}" valueLiveUpdate="true"                            placeholder="e.g. 99" />
+                        <Label id="titleLabel" text="Title Id" labelFor="titleInput" required="true" />
+                        <Input id="titleInput" value="{ui>/draft/title}" valueLiveUpdate="true"
+                            placeholder="e.g. OS not booting" />
+                        <Label id="categoryLabel" text="Category" labelFor="categorySelect" />
+                        <Select id="categorySelect" selectedKey="{ui>/draft/category}" width="100%">
+                            <items>
+                                <core:Item id="hardwareCategoryItem" key="HARDWARE" text="Hardware" />
+                                <core:Item id="accountCategoryItem" key="ACCOUNT" text="Account" />
+                                <core:Item id="equipmentCategoryItem" key="EQUIPMENT" text="Equipment" />
+                                <core:Item id="networkCategoryItem" key="NETWORK" text="Network" />
+                            </items>
+                        </Select>
+
+                        <Label id="priorityLabel" text="Priority" labelFor="prioritySelect" />
+                        <Select id="prioritySelect" selectedKey="{ui>/draft/priority}" width="100%">
+                            <items>
+                                <core:Item id="lowPriorityItem" key="LOW" text="Low" />
+                                <core:Item id="medPriorityItem" key="MED" text="Medium" />
+                                <core:Item id="highPriorityItem" key="HIGH" text="High" />
+                            </items>
+                        </Select>
+
+                        <Label id="statusLabel" text="Priority" labelFor="statusSelect" />
+                        <Select id="statusSelect" selectedKey="{ui>/draft/priority}" width="100%">
+                            <items>
+                                <core:Item id="inProgressItem" key="INPROGRESS" text="In Progress" />
+                                <core:Item id="openItem" key="OPEN" text="Open" />
+                                <core:Item id="resolvedItem" key="RESOLVED" text="Resolved" />
+                            </items>
+                        </Select>
+
+                        <HBox id="editorActions" wrap="Wrap" class="sapUiSmallMarginTop">
+                            <Button id="saveRequestButton" text="Save request" type="Emphasized"
+                                press=".onSaveRequest" class="sapUiTinyMarginEnd" />
+                            <Button id="newRequestButton" text="New / Cancel edit" press=".onNewRequest" />
+                        </HBox>
+                    </VBox>
             </Panel>
         </VBox>
     </content>
