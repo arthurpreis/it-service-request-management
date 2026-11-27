@@ -1,0 +1,43 @@
+<mvc:View controllerName="training.fiori.itservicerequestmanager.controller.Main"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:core="sap.ui.core">
+    <Page id="page" title="IT Requests Manager">
+    <content>
+        <VBox id="requestsContent" class="sapUiResponsiveMargin">
+            <Panel id="requestsPanel" headerText="Requests — select a row to edit" class="sapUiSmallMarginTop">
+                <Table id="requestsTable" items="{/requests}" noDataText="No request available">
+                    <columns>
+                        <!-- "id": 1,
+                        "title": "Laptop will not start",
+                        "category": "Hardware",
+                        "priority": "High",
+                        "status": "Open" -->
+                        <Column id="requestIdColumn"><Text id="requestIdHeader" text="Request Id" /></Column>
+                        <Column id="titleColumn"><Text id="titleHeader" text="Title" /></Column>
+                        <Column id="categoryColumn"><Text id="categoryHeader" text="Category" /></Column>
+                        <Column id="statusColumn"><Text id="statusHeader" text="Status" /></Column>
+                    </columns>
+                    <items>
+                        <ColumnListItem type="Active" press=".onSelectSupplier">
+                                <cells>
+                                    <!-- "id": 1,
+                                    "title": "Laptop will not start",
+                                    "category": "Hardware",
+                                    "priority": "High",
+                                    "status": "Open" -->
+                                    <Text text="{id}" />
+                                    <Text text="{category}" />
+                                    <ObjectStatus text="{priority}" />
+                                    <ObjectStatus text="{status}" />
+                                    <Button text="Delete" type="Transparent" press=".onDeleteRequest" />
+                                </cells>
+                            </ColumnListItem>
+                    </items>
+                </Table>
+            
+            </Panel>
+        </VBox>
+    </content>
+    </Page>
+</mvc:View>
