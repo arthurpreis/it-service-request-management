@@ -9,46 +9,12 @@ sap.ui.define([
 
     return Controller.extend("training.fiori.itservicerequestmanager.controller.Main", {
         onInit() {
-            // const oRequestsModel = new JSONModel({
-            //     nextId: 5,
-            //     requests: [
-            //         {
-            //             id: 1,
-            //             title: "Laptop will not start",
-            //             category: "Hardware",
-            //             priority: "High",
-            //             status: "Open"
-            //         },
-            //         {
-            //             id: 2,
-            //             title: "Cannot access email",
-            //             category: "Account",
-            //             priority: "Medium",
-            //             status: "In Progress"
-            //         },
-            //         {
-            //             id: 3,
-            //             title: "Printer is out of paper",
-            //             category: "Equipment",
-            //             priority: "Low",
-            //             status: "Resolved"
-            //         },
-            //         {
-            //             id: 4,
-            //             title: "Wi-Fi disconnects frequently",
-            //             category: "Network",
-            //             priority: "Medium",
-            //             status: "Open"
-            //         }
-            //     ]
-            // });
-
             const oRequestsModel = new JSONModel({
                 nextid: 0,
                 requests: []
             });
             oRequestsModel.loadData("/model/itrequests.json")
-            console.log(oRequestsModel)
+            
             const oUiModel = new JSONModel({
                 requestsCount: 0,
                 notice: "Loading suppliers…",
@@ -56,9 +22,14 @@ sap.ui.define([
                 editingRequestId: "",
                 draft: this._emptyDraft()
             });
-
             this.getView().setModel(oRequestsModel);
-            console.log(oRequestsModel)
+            this.getView().setModel(oUiModel, "ui")
+            
+            console.log(oRequestsModel.getProperty("/requests")) 
+            // TODO: Figure out why requests passes an empty array on init
+            this._applyRequests(oRequestsModel.getProperty("/requests"));
+            
+            
         },
 
         _emptyDraft: function () {
@@ -88,13 +59,13 @@ sap.ui.define([
                     if (this.getView().getModel("ui").getProperty("/editingRequestId") === oRequest.id) {
                         this.onNewRequest();
                     }
-                    // this.getView().getModel("ui").setProperty("/notice", "Product deleted in memory.");
+                    this.getView().getModel("ui").setProperty("/notice", "Product deleted in memory.");
                     MessageToast.show("Supplier deleted");
                 }
             });
         },
 
-         _applyRequests: function (aRequests) {
+        _applyRequests: function (aRequests) {
             const aPrepared = aRequests.map(function (oRequest) {
                 // const bReorder = oRequest.stock <= oRequest.reorderPoint;
                 return {
@@ -105,7 +76,8 @@ sap.ui.define([
                 };
             });
             this.getView().getModel().setProperty("/requests", aPrepared);
-            // this.getView().getModel("ui").setProperty("/productCount", aPrepared.length);
+            this.getView().getModel("ui").setProperty("/requestsCount", aPrepared.length);
+            console.log(aPrepared)
             // this.getView().getModel("ui").setProperty(
             //     "/reorderCount",
             //     aPrepared.filter(function (oRequest) {
@@ -113,5 +85,33 @@ sap.ui.define([
             //     }).length
             // );
         },
+
+        onSelectRequest: function (oEvent) {
+            const oContext = oEvent.getSource().getBindingContext();
+            
+            if (!oContext) {
+                return;
+            }
+            const oRequest = oContext.getObject();
+            const oUiModel = this.getView().getModel("ui");
+            oUiModel.setProperty("/editingRequestId", oRequest.id);
+            oUiModel.setProperty("/formHeading", "Edit " + oRequest.id);
+            // Copy fields into separate draft state; do not edit the selected object directly.
+            //  "id": 2,
+            // "title": "Cannot access email",
+            // "category": "Account",
+            // "priority": "Medium",
+            // "status": "In Progress"
+            oUiModel.setProperty("/draft", {
+                id: oRequest.id,
+                title: oRequest.title,
+                category: oRequest.category,
+                priority: oRequest.priority,
+                status: oRequest.status
+            });
+            this.byId("requestIdInput").setEditable(false);
+            this._clearErrors();
+        },
+
     });
 });

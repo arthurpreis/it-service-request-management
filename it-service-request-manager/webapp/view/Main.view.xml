@@ -5,6 +5,21 @@
     <Page id="page" title="IT Requests Manager">
     <content>
         <VBox id="requestsContent" class="sapUiResponsiveMargin">
+
+            <MessageStrip
+                    id="localDataNotice"
+                    type="Information"
+                    showIcon="true"
+                    text="This training app changes data in browser memory only. Refreshing reloads the original product file." />
+                <Panel id="overviewPanel" headerText="Requests overview" class="sapUiSmallMarginTop">
+                    <VBox id="infoBox">
+                        <ObjectStatus id="requestCountStatus" title="Requests" text="{ui>/requestsCount}"
+                            state="Information" class="sapUiMediumMarginEnd" />
+                    
+                        <Text id="inventoryNoticeText" text="{ui>/notice}" wrapping="true" />
+                    </VBox>
+                </Panel>
+
             <Panel id="requestsPanel" headerText="Requests — select a row to edit" class="sapUiSmallMarginTop">
                 <Table id="requestsTable" items="{/requests}" noDataText="No request available">
                     <columns>
@@ -16,11 +31,12 @@
                         <Column id="requestIdColumn"><Text id="requestIdHeader" text="Request Id" /></Column>
                         <Column id="titleColumn"><Text id="titleHeader" text="Title" /></Column>
                         <Column id="categoryColumn"><Text id="categoryHeader" text="Category" /></Column>
+                        <Column id="priorityColumn"><Text id="priorityHeader" text="Priority" /></Column>
                         <Column id="statusColumn"><Text id="statusHeader" text="Status" /></Column>
                         <Column id="actionsColumn"><Text id="actionsHeader" text="Actions" /></Column>
                     </columns>
                     <items>
-                        <ColumnListItem type="Active" press=".onSelectSupplier">
+                        <ColumnListItem type="Active" press=".onSelectRequest">
                                 <cells>
                                     <!-- "id": 1,
                                     "title": "Laptop will not start",
@@ -28,6 +44,7 @@
                                     "priority": "High",
                                     "status": "Open" -->
                                     <Text text="{id}" />
+                                    <Text text="{title}" />
                                     <Text text="{category}" />
                                     <ObjectStatus text="{priority}" />
                                     <ObjectStatus text="{status}" />
