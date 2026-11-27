@@ -76,13 +76,13 @@
                         <Select id="prioritySelect" selectedKey="{ui>/draft/priority}" width="100%">
                             <items>
                                 <core:Item id="lowPriorityItem" key="LOW" text="Low" />
-                                <core:Item id="medPriorityItem" key="MED" text="Medium" />
+                                <core:Item id="medPriorityItem" key="MEDIUM" text="Medium" />
                                 <core:Item id="highPriorityItem" key="HIGH" text="High" />
                             </items>
                         </Select>
 
-                        <Label id="statusLabel" text="Priority" labelFor="statusSelect" />
-                        <Select id="statusSelect" selectedKey="{ui>/draft/priority}" width="100%">
+                        <Label id="statusLabel" text="Status" labelFor="statusSelect" />
+                        <Select id="statusSelect" selectedKey="{ui>/draft/status}" width="100%">
                             <items>
                                 <core:Item id="openItem" key="OPEN" text="Open" />
                                 <core:Item id="inProgressItem" key="INPROGRESS" text="In Progress" />
