@@ -67,8 +67,8 @@
                         <Label id="statusLabel" text="Priority" labelFor="statusSelect" />
                         <Select id="statusSelect" selectedKey="{ui>/draft/priority}" width="100%">
                             <items>
-                                <core:Item id="inProgressItem" key="INPROGRESS" text="In Progress" />
                                 <core:Item id="openItem" key="OPEN" text="Open" />
+                                <core:Item id="inProgressItem" key="INPROGRESS" text="In Progress" />
                                 <core:Item id="resolvedItem" key="RESOLVED" text="Resolved" />
                             </items>
                         </Select>
