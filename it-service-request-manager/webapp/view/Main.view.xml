@@ -45,9 +45,9 @@
                                     "status": "Open" -->
                                     <Text text="{id}" />
                                     <Text text="{title}" />
-                                    <Text text="{category}" />
-                                    <ObjectStatus text="{priority}" />
-                                    <ObjectStatus text="{status}" />
+                                    <Text text="{path: 'category', formatter: '.formatSelectionValue'}" />
+                                    <ObjectStatus text="{path: 'priority', formatter: '.formatSelectionValue'}" />
+                                    <ObjectStatus text="{path: 'status', formatter: '.formatSelectionValue'}" />
                                     <Button text="Delete" type="Transparent" press=".onDeleteRequest" />
                                 </cells>
                             </ColumnListItem>

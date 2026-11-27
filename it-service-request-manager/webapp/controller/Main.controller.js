@@ -20,7 +20,8 @@ sap.ui.define([
                 notice: "Loading suppliers…",
                 formHeading: "New request",
                 editingRequestId: "",
-                draft: this._emptyDraft()
+                draft: this._emptyDraft(),
+                selectionKey: this._selectionKey()
             });
             this.getView().setModel(oRequestsModel);
             this.getView().setModel(oUiModel, "ui")
@@ -29,7 +30,6 @@ sap.ui.define([
             // TODO: Figure out why requests passes an empty array on init
             this._applyRequests(oRequestsModel.getProperty("/requests"));
             
-            
         },
 
         _emptyDraft: function () {
@@ -37,6 +37,37 @@ sap.ui.define([
                 id: "", title: "", category: "HARDWARE",
                 priority: "LOW", status: "OPEN"
             };
+        },
+
+        _selectionKey: function () {
+            return {
+                LOW: "Low",
+                MEDIUM: "Medium",
+                HIGH: "High",
+                OPEN: "Open",
+                RESOLVED: "Resolved",
+                INPROGRESS: "In Progress",
+                HARDWARE: "Hardware",
+                ACCOUNT: "Account",
+                EQUIPMENT: "Equipment",
+                NETWORK: "Network"
+            }
+        },
+
+        formatSelectionValue: function (sValue) {
+            return this._selectionKey()[sValue] || sValue;
+        },
+
+        _selectionValueToKey: function (sValue) {
+            const oSelectionKey = this._selectionKey();
+            const sValueText = String(sValue || "").trim();
+            const sValueLowerCase = sValueText.toLowerCase();
+            const sKey = Object.keys(oSelectionKey).find(function (sSelectionKey) {
+                return sSelectionKey.toLowerCase() === sValueLowerCase ||
+                    oSelectionKey[sSelectionKey].toLowerCase() === sValueLowerCase;
+            });
+
+            return sKey || sValueText.toUpperCase().replace(/\s+/g, "");
         },
 
         onDeleteRequest: function (oEvent) {
@@ -67,23 +98,12 @@ sap.ui.define([
 
         _applyRequests: function (aRequests) {
             const aPrepared = aRequests.map(function (oRequest) {
-                // const bReorder = oRequest.stock <= oRequest.reorderPoint;
-                return {
-                    ...oRequest
-                    // ,
-                    // reorderText: bReorder ? "Reorder" : "Available",
-                    // reorderState: bReorder ? "Warning" : "Success"
-                };
+                return {...oRequest};
             });
             this.getView().getModel().setProperty("/requests", aPrepared);
             this.getView().getModel("ui").setProperty("/requestsCount", aPrepared.length);
             console.log(aPrepared)
-            // this.getView().getModel("ui").setProperty(
-            //     "/reorderCount",
-            //     aPrepared.filter(function (oRequest) {
-            //         return oRequest.reorderState === "Warning";
-            //     }).length
-            // );
+          
         },
 
         onSelectRequest: function (oEvent) {
@@ -96,24 +116,15 @@ sap.ui.define([
             const oUiModel = this.getView().getModel("ui");
             oUiModel.setProperty("/editingRequestId", oRequest.id);
             oUiModel.setProperty("/formHeading", "Edit " + oRequest.id);
-            // Copy fields into separate draft state; do not edit the selected object directly.
-            //  "id": 2,
-            // "title": "Cannot access email",
-            // "category": "Account",
-            // "priority": "Medium",
-            // "status": "In Progress"
             console.log(oRequest.category)
             console.log(oRequest.priority)
             console.log(oRequest.status)
             oUiModel.setProperty("/draft", {
                 id: oRequest.id,
                 title: oRequest.title,
-                category: oRequest.category.toUpperCase(),
-                // category: "NETWORK",
-                priority: oRequest.priority.toUpperCase(),
-                // priority: "HIGH",
-                status: oRequest.status.toUpperCase().replace(" ","")
-                // status: "INPROGRESS"
+                category: this._selectionValueToKey(oRequest.category),
+                priority: this._selectionValueToKey(oRequest.priority),
+                status: this._selectionValueToKey(oRequest.status)
             });
             this.byId("requestIdInput").setEditable(false);
             this._clearErrors();
@@ -144,55 +155,12 @@ sap.ui.define([
             const oDraft = oUiModel.getProperty("/draft");
             const sEditingRequestId = oUiModel.getProperty("/editingRequestId");
             const aRequests = this.getView().getModel().getProperty("/requests") || [];
-            //  "id": 2,
-            // "title": "Cannot access email",
-            // "category": "Account",
-            // "priority": "Medium",
-            // "status": "In Progress"
+            
             const sId = String(oDraft.id || "").trim().toUpperCase();
             const sTitle = String(oDraft.title || "").trim();
             const sCategory = oDraft.category;
             const sPriority = oDraft.priority;
-            const sStatus = oDraft.status;
-
-            // id: "", title: "", category: "HARDWARE",
-            //     priority: "LOW", status: "OPEN"
-
-            // let sFirstError = "";
-
-            // const fnError = function (sId, sMessage) {
-            //     const oField = this.byId(sId);
-            //     console.log("AAAAAAAAAAAAA")
-            //     oField.setValueState("Error");
-            //     oField.setValueStateText(sMessage);
-            //     if (!sFirstError) {
-            //         sFirstError = sId;
-            //     }
-            // }.bind(this);
-
-            // if (!/^[A-Z0-9-]{3,12}$/.test(sSupplierId)) {
-            //     fnError("supplierIdInput", "Use 3–12 uppercase letters, digits or hyphens.");
-            // } else if (!sEditingRequestId && aRequests.some(function (oRequest) {
-            //     return oRequest.supplierId === sSupplierId;
-            // })) {
-            //     fnError("supplierIdInput", "This suppplier ID already exists.");
-            // }
-            // if (sName.length < 3 || sName.length > 80) {
-            //     fnError("companyNameInput", "Enter a name between 3 and 80 characters.");
-            // }
-            // if (!/^\d+$/.test(sLeadTimeDays) ||
-            //         Number(sLeadTimeDays) < 0 ) {
-            //     fnError("leadTimeInput", "Enter a lead time above 0.");
-            // }
-            // if (!/^\d+$/.test(sQualityScore) ||
-            //         Number(sQualityScore) < 1 || Number(sQualityScore) > 5) {
-            //     fnError("qualityScoreInput", "Enter a price above 1 and at most 5.");
-            // }
-            // if (sFirstError) {
-            //     this.byId(sFirstError).focus();
-            //     MessageToast.show("Correct the highlighted fields.");
-            //     return;
-            // }
+            const sStatus = oDraft.status;      
 
             const oSaved = {
                 id: sId,
@@ -202,12 +170,6 @@ sap.ui.define([
                 status: sStatus
             };
 
-            // if (sEditingRequestId && !aRequests.some(function (oRequest) {
-            //     return oRequest.sku === sEditingRequestId;
-            // })) {
-            //     MessageBox.error("The Request being edited no longer exists.");
-            //     return;
-            // }
             const aUpdated = sEditingRequestId
                 ? aRequests.map(function (oRequest) {
                     return oRequest.id === sEditingRequestId ? oSaved : oRequest;

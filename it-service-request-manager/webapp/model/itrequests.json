@@ -28,13 +28,6 @@
             "category": "Network",
             "priority": "Medium",
             "status": "Open"
-        },
-        {
-            "id": 5,
-            "title": "Wi-Fi disconnects frequently",
-            "category": "Network",
-            "priority": "Medium",
-            "status": "Open"
         }
     ]
 }
